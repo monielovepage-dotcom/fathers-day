@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สุขสันต์วันพ่อ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Mali:wght@400;500;600&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: อบอุ่น เรียบง่าย เหมือนลูกตั้งใจทำของขวัญเล็กๆ ให้พ่อ
+   IDEA: จดหมายจากลูก ต้องเปิดซอง แล้วรดน้ำให้ดอกพุทธรักษาบานก่อนจะได้อ่าน
+   PICTURE: กระถางดอกพุทธรักษาสีเหลือง 3 ต้น กับบัวรดน้ำ ท่ามกลางแสงฟุ้งและกลีบดอกลอย
+   COLOUR and TYPE: เหลืองวันพ่อเต็มจอ / น้ำตาลเข้ม / ส้มเป็นจุดเน้น; Mitr หัวเรื่อง, Mali ลายมือ
+   LAYOUT: หนึ่งฉากต่อหนึ่งจอ กึ่งกลาง ออกแบบมือถือก่อน */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1c180f);--bg2:light-dark(#fff0a8,#33290f);--ink:light-dark(#2b1d0e,#fbeec8);--soft:light-dark(#6b4f21,#d6c08a);--paper:light-dark(#fffaf0,#2c2618);--line:light-dark(#ecdcb4,#4a3f25);--acc:#e8730c;--leaf:light-dark(#3f8a3a,#5aa954);--pot:light-dark(#b5552b,#9b4825)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(110% 70% at 50% 18%,var(--bg2),var(--bg) 62%);background-attachment:fixed;color:var(--ink);font:17px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+h1,h2{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button{font:500 17px/1 Mitr,Sarabun,sans-serif;min-height:48px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;gap:10px;position:relative;transition:transform .15s,opacity .3s;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:5}
+.scene{position:relative;z-index:1;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px max(5vw,18px);text-align:center;animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+body[data-step="1"] #s1,body[data-step="2"] #s2,body[data-step="3"] #s3{display:flex}
+.hint{color:var(--soft);font-size:15px;margin:0;min-height:1.6em;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-step="1">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <path id="hp" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>
+        <radialGradient id="pg" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="#ffe066"/><stop offset=".6" stop-color="#ffc21a"/><stop offset="1" stop-color="#f5a800"/></radialGradient>
+        <radialGradient id="gl"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+        <g id="bloom">
+          <g fill="url(#pg)"><ellipse cx="0" cy="-16" rx="12" ry="22"/><ellipse cx="0" cy="-16" rx="12" ry="22" transform="rotate(70)"/><ellipse cx="0" cy="-16" rx="12" ry="22" transform="rotate(145)"/><ellipse cx="0" cy="-16" rx="12" ry="22" transform="rotate(215)"/><ellipse cx="0" cy="-16" rx="12" ry="22" transform="rotate(290)"/></g>
+          <g fill="#f29a12"><ellipse cx="0" cy="-9" rx="6" ry="13" transform="rotate(-25)"/><ellipse cx="0" cy="-9" rx="6" ry="13" transform="rotate(35)"/><ellipse cx="0" cy="-9" rx="5" ry="11" transform="rotate(170)"/></g>
+          <g fill="#c2410c"><circle cx="-3" cy="-12" r="1.6"/><circle cx="4" cy="-8" r="1.4"/><circle cx="-1" cy="-5" r="1.3"/></g>
+          <circle r="4" fill="#fff3c4"/>
+        </g>
+      </defs>
+</svg>
+<canvas class="layer" id="bg" aria-hidden="true"></canvas>
+
+<!-- ฉาก 1: ซองจดหมาย -->
+<style>
+.top{font:500 15px Mitr,sans-serif;color:var(--soft)}
+#s1 .top,#s1 h1{transition:opacity .5s,transform .5s}
+body.opened #s1 .top,body.opened #s1 h1{opacity:0;transform:translateY(-10px)}
+#s1 h1{font-size:clamp(34px,8vw,52px)}
+.env{width:min(340px,84vw);aspect-ratio:3/2;margin:46px 0 4px;padding:0;min-height:0;background:none;border-radius:12px;perspective:1000px;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .6s}
+.env>span{position:absolute;border-radius:12px}
+.env .back{inset:0;background:light-dark(#efdcae,#3a311c);box-shadow:0 22px 40px -14px rgba(80,50,0,.45)}
+.env .paper{inset:7% 7% 8%;background:#fffdf6;border-radius:8px;z-index:1;transition:transform .9s cubic-bezier(.3,1.3,.5,1);background-image:repeating-linear-gradient(transparent 0 17px,#efe3c2 17px 18px);background-position:0 30px;display:flex;justify-content:center;padding-top:8px}
+.env .front{inset:0;z-index:2;background:linear-gradient(160deg,light-dark(#fff6df,#433920),light-dark(#f6e6bd,#352d19));clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{inset:0 0 auto 0;height:60%;z-index:3;border-radius:12px 12px 0 0;background:linear-gradient(180deg,light-dark(#fffaf0,#4a3f24),light-dark(#f3e2b6,#3a311c));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s cubic-bezier(.5,0,.3,1),z-index 0s .3s}
+.env .to{left:0;right:0;bottom:14%;z-index:4;font:500 clamp(20px,5vw,26px) Mali,sans-serif;color:#5a3d12}
+.env .stamp{right:12px;bottom:12px;width:44px;height:54px;z-index:4;border-radius:3px;background:#ffd23f;border:3px dotted #fffaf0;display:grid;place-items:center}
+.env .seal{left:50%;top:60%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;z-index:5;background:radial-gradient(circle at 35% 30%,#ff9a3c,#d4600a 70%);display:grid;place-items:center;box-shadow:0 3px 0 #a84a06,0 6px 14px rgba(0,0,0,.25);transition:transform .4s,opacity .3s}
+.env.open .seal{transform:scale(1.4);opacity:0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.up .paper{transform:translateY(-58%)}
+.env.out{transform:translateY(-30px) scale(.85);opacity:0}
+.env.tap{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-1deg)}}
+</style>
+<section class="scene" id="s1" aria-label="ซองจดหมาย">
+  <div class="top">5 ธันวาคม · วันพ่อแห่งชาติ</div>
+  <h1>มีจดหมายถึงพ่อ<br>1 ฉบับ</h1>
+  <button class="env tap" id="env" aria-label="แตะเพื่อเปิดจดหมาย">
+    <span class="back"></span>
+    <span class="paper"><svg width="30" height="38" viewBox="-30 -40 60 80" aria-hidden="true"><path d="M0 0V38" stroke="#3f8a3a" stroke-width="5"/><use href="#bloom"/></svg></span>
+    <span class="front"></span>
+    <span class="flap"></span>
+    <span class="seal"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#hp" fill="#fff"/></svg></span>
+    <span class="to">ถึง พ่อ</span>
+    <span class="stamp"><svg width="28" height="36" viewBox="-30 -40 60 80" aria-hidden="true"><path d="M0 0V38" stroke="#3f8a3a" stroke-width="5"/><use href="#bloom"/></svg></span>
+  </button>
+  <p class="hint" id="h1">แตะที่ซองเพื่อเปิดอ่าน</p>
+</section>
+
+<!-- ฉาก 2: รดน้ำให้ดอกพุทธรักษาบาน -->
+<style>
+#s2 h2{font-size:clamp(26px,6vw,36px)}
+.potwrap{position:relative;width:min(320px,80vw);margin-top:40px}
+.pot{width:100%;height:auto;overflow:visible;position:relative;z-index:1;display:block}
+.rays{position:absolute;left:-40%;top:-45%;width:180%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);opacity:var(--o,0);transition:opacity 1.2s;animation:spin 40s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.stem{fill:none;stroke:var(--leaf);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.leaf{fill:var(--leaf);opacity:0;transform:scale(.1) rotate(-20deg);transform-box:fill-box;transform-origin:bottom center;transition:opacity .6s .6s,transform 1s .6s cubic-bezier(.3,1.5,.5,1)}
+.fl{transform:scale(0) rotate(-140deg);transform-box:fill-box;transform-origin:center;transition:transform 1.1s 1.05s cubic-bezier(.2,1.5,.4,1)}
+.glow{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity 1s 1.4s}
+.plant{transform-box:fill-box;transform-origin:50% 100%}
+.plant.on .stem{stroke-dashoffset:0}.plant.on .leaf{opacity:1;transform:none}.plant.on .fl{transform:none}
+.plant.on .glow{opacity:1;animation:breathe 2.6s 2.4s ease-in-out infinite}
+.plant.on{animation:sway 4.5s 2.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.25);opacity:.6}}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(1.8deg)}70%{transform:rotate(-1.4deg)}}
+.can{position:absolute;z-index:2;top:-46px;left:calc(var(--x,50%) + 6px);width:96px;opacity:0;transform:translateY(-14px) rotate(8deg);transform-origin:40% 60%;transition:left .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),opacity .3s;pointer-events:none}
+.can.show{opacity:1;transform:none}.can.pour{opacity:1;transform:rotate(-32deg)}
+.dots{display:flex;gap:8px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.dots i.on{background:var(--acc);transform:scale(1.3)}
+</style>
+<section class="scene" id="s2" aria-label="รดน้ำดอกไม้">
+  <h2>ก่อนอ่าน ช่วยรดน้ำ<br>ให้ดอกพุทธรักษาบานหน่อยนะ</h2>
+  <div class="potwrap" id="potwrap">
+    <div class="rays" id="rays"></div>
+    <svg class="can" id="can" viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M36 38 6 20" stroke="#2f6fa8" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="6" cy="20" rx="6" ry="8" fill="#2f6fa8" transform="rotate(-30 6 20)"/>
+      <path d="M78 30c22-6 34 10 26 28" fill="none" stroke="#2f6fa8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M34 30h56l-4 50H38z" fill="#4a95d6"/>
+      <path d="M34 30h56l-1 10H35z" fill="#2f6fa8"/>
+      <path d="M44 44h6l-1 30h-5z" fill="rgba(255,255,255,.35)"/>
+    </svg>
+    <svg class="pot" viewBox="0 0 300 330" aria-hidden="true">
+      <ellipse cx="150" cy="318" rx="92" ry="9" fill="rgba(60,35,0,.18)"/>
+      <g class="plant" id="p1">
+        <path class="stem" pathLength="1" d="M118 246C114 200 104 168 100 128"/>
+        <path class="leaf" d="M112 222c-30-8-44-34-40-52 16 10 34 26 40 52z"/>
+        <circle class="glow" cx="100" cy="122" r="44" fill="url(#gl)"/>
+        <g transform="translate(100 122)"><g class="fl" id="f1"><use href="#bloom"/></g></g>
+      </g>
+      <g class="plant" id="p2">
+        <path class="stem" pathLength="1" d="M150 246C152 190 148 130 150 76"/>
+        <path class="leaf" d="M152 210c26-16 52-14 64-2-20 8-42 10-64 2z"/>
+        <path class="leaf" d="M149 170c-20-18-24-42-16-56 10 14 18 32 16 56z"/>
+        <circle class="glow" cx="150" cy="70" r="48" fill="url(#gl)"/>
+        <g transform="translate(150 70)"><g class="fl" id="f2"><use href="#bloom"/></g></g>
+      </g>
+      <g class="plant" id="p3">
+        <path class="stem" pathLength="1" d="M182 246C188 204 196 172 202 136"/>
+        <path class="leaf" d="M188 224c28-2 46 18 48 36-18-6-36-18-48-36z"/>
+        <circle class="glow" cx="202" cy="130" r="44" fill="url(#gl)"/>
+        <g transform="translate(202 130)"><g class="fl" id="f3"><use href="#bloom"/></g></g>
+      </g>
+      <rect x="84" y="236" width="132" height="20" rx="6" fill="var(--pot)"/>
+      <path d="M94 256h112l-14 60H108z" fill="var(--pot)"/>
+      <path d="M94 256h112l-3 12H97z" fill="rgba(0,0,0,.15)"/>
+      <rect x="84" y="236" width="132" height="5" rx="2" fill="rgba(255,255,255,.25)"/>
+      <path d="M104 268c4 14 6 30 8 44" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button id="water"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z" fill="currentColor"/></svg>รดน้ำ</button>
+  <p class="hint" id="whint">แตะ 3 ครั้ง ให้ดอกไม้บานครบ</p>
+</section>
+
+<!-- ฉาก 3: จดหมาย -->
+<style>
+#s3{justify-content:flex-start;padding-top:max(48px,7vh)}
+.card{width:min(560px,100%);background:var(--paper);border-radius:16px;padding:clamp(26px,6vw,44px) clamp(20px,6vw,46px);text-align:start;box-shadow:0 30px 60px -24px rgba(80,50,0,.5);position:relative;background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);background-position:0 18px;transform-origin:50% 0;animation:unfold 1.1s cubic-bezier(.2,.9,.3,1.05) both}
+@keyframes unfold{from{transform:perspective(1000px) rotateX(-80deg) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.card .corner{position:absolute;top:-40px;right:16px;width:74px;animation:pop .9s .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.card h2{font-size:clamp(30px,7vw,42px);margin-bottom:16px;background:linear-gradient(100deg,var(--acc) 35%,#ffd23f 50%,var(--acc) 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s 1.2s ease-in-out infinite;padding-bottom:.08em}
+@keyframes shine{from{background-position:100% 0}60%,to{background-position:0 0}}
+.letter{font:400 clamp(18px,4.4vw,20px)/38px Mali,Sarabun,sans-serif;margin:0}
+.letter span{display:block;opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity .9s,transform .9s,filter .9s}
+.letter span.show{opacity:1;transform:none;filter:none}
+.sign{text-align:end;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#hug{background:linear-gradient(135deg,#f08a24,#d4600a);color:#fff;box-shadow:0 8px 20px -8px rgba(212,96,10,.8)}
+#hug .ring{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #f08a24;animation:ring .8s ease-out forwards;pointer-events:none}
+@keyframes ring{to{transform:scale(1.5);opacity:0}}
+#hug.beat svg{animation:beat .5s}
+@keyframes beat{30%{transform:scale(1.45)}60%{transform:scale(.9)}}
+.count{font:500 15px Mitr,sans-serif;color:var(--soft);min-height:1.5em;margin:0}
+.foot{font-size:13px;color:var(--soft);margin:6px 0 0}
+</style>
+<section class="scene" id="s3" aria-label="จดหมายถึงพ่อ">
+  <div class="card" id="card">
+    <svg class="corner" viewBox="-40 -45 80 90" aria-hidden="true"><path d="M0 4V44" stroke="#3f8a3a" stroke-width="5" stroke-linecap="round"/><path d="M0 30c14-12 30-10 36 0-14 4-26 4-36 0z" fill="#3f8a3a"/><g transform="scale(1.3)"><use href="#bloom"/></g></svg>
+    <h2 id="title">สุขสันต์วันพ่อ</h2>
+    <p class="letter" id="letter">
+      <span>ถึง พ่อ</span>
+      <span>ขอบคุณที่เป็นพ่อของลูกนะ</span>
+      <span>ขอบคุณทุกเช้าที่พ่อตื่นไปทำงานหนักเพื่อครอบครัว</span>
+      <span>ขอบคุณทุกคำสอน ที่พ่ออาจไม่เคยพูดว่ารัก แต่ลูกรู้ว่ามันคือความรัก</span>
+      <span>ทุกครั้งที่ลูกล้ม พ่อคือคนแรกที่ยื่นมือมาเสมอ</span>
+      <span>วันนี้ลูกโตขึ้นแล้ว แต่ในใจลูกยังภูมิใจในตัวพ่อเหมือนเดิม</span>
+      <span>ขอให้พ่อสุขภาพแข็งแรง มีความสุขมากๆ และอยู่กับลูกไปนานๆ นะ</span>
+      <span class="sign">รักพ่อที่สุด<br>จาก ลูก</span>
+    </p>
+  </div>
+  <div class="acts">
+    <button id="hug"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#hp" fill="currentColor"/></svg>ส่งกอดให้พ่อ</button>
+    <button class="ghost" id="again">อ่านอีกครั้ง</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <button class="ghost" id="copy" style="min-height:44px;font-size:15px">คัดลอกลิงก์ ส่งต่อให้คนอื่น</button>
+  <p class="foot" id="copied" aria-live="polite">ดอกพุทธรักษาสีเหลือง ดอกไม้ประจำวันพ่อแห่งชาติ</p>
+</section>
+
+<canvas class="layer" id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const B=document.body,$=id=>document.getElementById(id),R=Math.random;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const env=$('env'),water=$('water'),can=$('can'),dots=[...document.querySelectorAll('.dots i')];
+const lines=[...document.querySelectorAll('#letter span')];
+let n=0,hugs=0,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+
+/* ---------- ระบบอนุภาค: ชั้นหลัง (แสงฟุ้ง กลีบดอก) และชั้นหน้า (ประกาย หัวใจ หยดน้ำ) ---------- */
+const L={bg:$('bg').getContext('2d'),fx:$('fx').getContext('2d')};
+const P=[];let W=0,H=0;
+const heart=new Path2D('M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z');
+const PET=['#ffc21a','#ffb000','#f29a12','#ffd95a','#ffe27a'];
+const HEA=['#e8730c','#ffc21a','#e2483d','#f29a12','#ff8fa3'];
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  for(const id of ['bg','fx']){const c=$(id);c.width=W*d;c.height=H*d;L[id].setTransform(d,0,0,d,0,0)}
+}
+const add=o=>P.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,drag:1,life:1,decay:0,s:6,rot:R()*6,vr:0,t:R()*6,a:1,layer:'fx'},o));
+function draw(p,c){
+  c.globalAlpha=p.a*Math.min(1,p.life*1.6);
+  if(p.k==='bokeh'){
+    const gr=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s);
+    gr.addColorStop(0,'rgba(255,246,205,.9)');gr.addColorStop(1,'rgba(255,230,140,0)');
+    c.fillStyle=gr;c.beginPath();c.arc(p.x,p.y,p.s,0,7);c.fill();return;
+  }
+  c.save();c.translate(p.x,p.y);c.rotate(p.rot);
+  if(p.k==='petal'){c.scale(Math.cos(p.t),1);c.fillStyle=p.c;c.beginPath();c.ellipse(0,0,p.s*.45,p.s,0,0,7);c.fill();c.fillStyle='rgba(194,65,12,.35)';c.beginPath();c.ellipse(0,p.s*.2,p.s*.08,p.s*.5,0,0,7);c.fill()}
+  else if(p.k==='spark'){const s=p.s*(.4+p.life*.6);c.fillStyle=p.c;c.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.25:s,a=i*Math.PI/4;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.fill()}
+  else if(p.k==='drop'){c.fillStyle='rgba(74,168,232,.9)';c.beginPath();c.ellipse(0,0,p.s*.55,p.s,0,0,7);c.fill()}
+  else if(p.k==='heart'){c.scale(p.s/24,p.s/24);c.translate(-12,-12);c.fillStyle=p.c;c.fill(heart)}
+  c.restore();
+}
+function tick(){
+  L.bg.clearRect(0,0,W,H);L.fx.clearRect(0,0,W,H);
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i];
+    p.vx*=p.drag;p.vy=p.vy*p.drag+p.g;p.t+=.05;p.rot+=p.vr;p.life-=p.decay;
+    p.x+=p.vx+(p.k==='petal'?Math.sin(p.t)*.7:0);p.y+=p.vy;
+    if(p.k==='bokeh'&&p.y<-p.s){p.y=H+p.s;p.x=R()*W}
+    if(p.life<=0||p.y>H+60||p.y<-120){P.splice(i,1);continue}
+    draw(p,L[p.layer]);
+  }
+  requestAnimationFrame(tick);
+}
+const sparkle=(x,y,k=18,sp=4)=>{if(calm)return;for(let i=0;i<k;i++){const a=R()*7,v=1+R()*sp;add({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:.93,decay:.018+R()*.012,s:4+R()*7,c:R()<.5?'#fffbe6':'#ffd23f',vr:.1})}};
+const petals=(k,top=true,x0,y0)=>{if(calm)return;for(let i=0;i<k;i++)add({k:'petal',layer:top?'fx':'bg',x:x0??R()*W,y:y0??(-20-R()*H*.6),vx:(R()-.5)*(x0?4:.8),vy:x0?-(2+R()*3):1+R()*1.4,g:x0?.12:0,s:6+R()*7,vr:(R()-.5)*.06,c:PET[i%PET.length],a:.95}) };
+const centre=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+size();addEventListener('resize',size);
+if(!calm){
+  for(let i=0;i<18;i++)add({k:'bokeh',layer:'bg',x:R()*W,y:R()*H,vx:(R()-.5)*.15,vy:-(.12+R()*.3),s:18+R()*46,a:.12+R()*.2});
+  setInterval(()=>{if(!document.hidden&&P.filter(p=>p.k==='petal'&&p.layer==='bg').length<9)petals(1,false)},1400);
+  requestAnimationFrame(tick);
+}
+
+/* ---------- ฉาก 1 ---------- */
+env.addEventListener('click',()=>{
+  if(env.classList.contains('open'))return;
+  env.classList.remove('tap');env.classList.add('open');$('h1').style.opacity=0;B.classList.add('opened');
+  later(()=>{env.classList.add('up');const[x,y]=centre(env);sparkle(x,y-30,26,5)},450);
+  later(()=>env.classList.add('out'),1700);
+  later(()=>{B.dataset.step='2';scrollTo(0,0)},2200);
+});
+
+/* ---------- ฉาก 2 ---------- */
+water.addEventListener('click',()=>{
+  if(n>=3||water.disabled)return;
+  n++;water.disabled=true;
+  const k=n,x=[33,50,67][k-1];
+  can.style.setProperty('--x',x+'%');can.classList.add('show');
+  later(()=>{
+    can.classList.add('pour');
+    if(!calm){
+      let c=0;const iv=setInterval(()=>{
+        const r=can.getBoundingClientRect();
+        for(let j=0;j<2;j++)add({k:'drop',x:r.left+r.width*.06+R()*6,y:r.top+r.height*.5+R()*6,vx:-(.4+R()*.9),vy:1+R()*1.2,g:.28,s:2.5+R()*1.5,decay:.022});
+        if(++c>22)clearInterval(iv)},40);
+      timers.push(iv);
+    }
+    $('p'+k).classList.add('on');dots[k-1].classList.add('on');
+  },480);
+  later(()=>{can.classList.remove('pour')},1500);
+  later(()=>{
+    const[fx,fy]=centre($('f'+k));sparkle(fx,fy,22,4.5);petals(4,true,fx,fy);
+    $('rays').style.setProperty('--o',(k/3*.75).toFixed(2));
+  },2100);
+  const msg=['บานแล้ว 1 ดอก รดอีกนิดนะ','อีกดอกเดียว','บานครบแล้ว กำลังเปิดจดหมาย...'];
+  later(()=>{$('whint').textContent=msg[k-1];if(k<3){water.disabled=false}else{can.classList.remove('show')}},2000);
+  if(k===3)later(showLetter,4000);
+});
+
+/* ---------- ฉาก 3 ---------- */
+function showLetter(){
+  B.dataset.step='3';scrollTo(0,0);
+  later(()=>{petals(50);const[x,y]=centre($('title'));sparkle(x,y,30,6)},500);
+  lines.forEach((l,i)=>later(()=>l.classList.add('show'),1000+i*700));
+}
+
+$('hug').addEventListener('click',e=>{
+  hugs++;
+  $('count').textContent='ส่งกอดไปแล้ว '+hugs+' ครั้ง';
+  const b=e.currentTarget;b.classList.remove('beat');void b.offsetWidth;b.classList.add('beat');
+  const ring=document.createElement('span');ring.className='ring';b.appendChild(ring);setTimeout(()=>ring.remove(),900);
+  if(calm)return;
+  const[x,y]=centre(b);
+  for(let i=0;i<20;i++){const a=-Math.PI/2+(R()-.5)*1.8,v=4+R()*6;add({k:'heart',x:x+(R()-.5)*40,y:y-10,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:.96,g:-.03,decay:.007+R()*.006,s:14+R()*20,rot:(R()-.5)*.6,vr:(R()-.5)*.03,c:HEA[i%HEA.length]})}
+  sparkle(x,y,12,4);
+});
+
+$('again').addEventListener('click',()=>{
+  timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];
+  n=0;water.disabled=false;$('whint').textContent='แตะ 3 ครั้ง ให้ดอกไม้บานครบ';$('h1').style.opacity=1;B.classList.remove('opened');
+  document.querySelectorAll('.plant').forEach(p=>p.classList.remove('on'));
+  dots.forEach(d=>d.classList.remove('on'));lines.forEach(l=>l.classList.remove('show'));
+  $('rays').style.setProperty('--o',0);can.className.baseVal='can';
+  env.className='env tap';
+  B.dataset.step='1';scrollTo(0,0);
+});
+
+$('copy').addEventListener('click',async()=>{
+  const out=$('copied');
+  try{await navigator.clipboard.writeText(location.href);out.textContent='คัดลอกลิงก์แล้ว วางใน LINE หรือ Messenger ได้เลย'}
+  catch(err){out.textContent='คัดลอกไม่ได้ ลองคัดลอกลิงก์จากแถบที่อยู่ของเบราว์เซอร์แทนนะ'}
+});
+}
+</script>
+</body>
+</html>
